@@ -17,7 +17,7 @@ class Race: # A class for each race
         """
         self.date = date
         self.distance = distance
-        self.units = unit
+        self.unit = unit
         self.time = time
         self.place = place
         self.name = name
@@ -55,10 +55,13 @@ class Running_Data:
             except(OSError): # If the filename is invalid, catch the exception and ask for another one
                 print(f"{self.filename} is an invalid filename.")
 
+        print("Successfully accessed the file!")
+
         # Creates a new race node
         for line in data:
             data_points = line.split(",")
-            date, joined_distance, chip_time, place, name = data_points
+            stripped_data_points = [item.strip() for item in data_points]
+            date, joined_distance, chip_time, place, name = stripped_data_points
             distance, unit = joined_distance.split()
             distance = float(distance)
             minutes, seconds = chip_time.split(":")
@@ -79,7 +82,7 @@ class Running_Data:
             self.places.append(place)
             self.names.append(name)
 
-            self.get_prs()
+        self.get_prs()
 
 
     def get_prs(self):
@@ -91,43 +94,43 @@ class Running_Data:
                     "3200m": np.inf, "3mile": np.inf, "5k": np.inf, "10k": np.inf} # Initialize all of the PRs as np.inf
 
         for race in self.race_data: # Go through the list of distances, find the right races, and compare to the current PR
-            if race.distance == "400" and race.unit == "meters": # Check for 400m
+            if race.distance == 400 and race.unit == "meters": # Check for 400m
                 if race.time < prs["400m"]:
                     prs["400m"] = race.time
 
-            elif race.distance == "800" and race.unit == "meters": # Check for 800m
+            elif race.distance == 800 and race.unit == "meters": # Check for 800m
                 if race.time < prs["800m"]:
                     prs["800m"] = race.time
 
-            elif race.distance == "1500" and race.unit == "meters": # Check for 1500m
+            elif race.distance == 1500 and race.unit == "meters": # Check for 1500m
                 if race.time < prs["1500m"]:
                     prs["1500m"] = race.time
 
-            elif race.distance == "1600" and race.unit == "meters": # Check for 1600m
+            elif race.distance == 1600 and race.unit == "meters": # Check for 1600m
                 if race.time < prs["1600m"]:
                     prs["1600m"] = race.time
 
-            elif race.distance == "1" and race.unit == "miles": # Check for 1 mile
+            elif race.distance == 1 and race.unit == "miles": # Check for 1 mile
                 if race.time < prs["mile"]:
                     prs["mile"] = race.time
 
-            elif race.distance == "3000" and race.unit == "meters": # Check for 3k
+            elif race.distance == 3000 and race.unit == "meters": # Check for 3k
                 if race.time < prs["3k"]:
                     prs["3k"] = race.time
 
-            elif race.distance == "3200" and race.unit == "meters": # Check for 3200
+            elif race.distance == 3200 and race.unit == "meters": # Check for 3200
                 if race.time < prs["3200m"]:
                     prs["3200m"] = race.time
 
-            elif race.distance == "3" and race.unit == "miles": # Check for 3 mile
+            elif race.distance == 3 and race.unit == "miles": # Check for 3 mile
                 if race.time < prs["3mile"]:
                     prs["3mile"] = race.time
 
-            elif race.distance == "5000" and race.unit == "meters": # Check for 5k
+            elif race.distance == 5000 and race.unit == "meters": # Check for 5k
                 if race.time < prs["5k"]:
                     prs["5k"] = race.time
 
-            elif race.distance == "10000" and race.unit == "meters": # Check for 10k
+            elif race.distance == 10000 and race.unit == "meters": # Check for 10k
                 if race.time < prs["10k"]:
                     prs["10k"] = race.time
 
@@ -147,9 +150,10 @@ class Running_Data:
         action = input("Which one would you like to do? Please enter the number: ")
 
         if action == "1" or action == "1.": # Option 1 - PRs plotted against the distances
-            x_values = list(self.prs.values())
-            y_values = list(self.prs.keys())
-            plt.plot(x_values, y_values)
+            x_values = list(self.prs.keys())
+            y_values = list(self.prs.values())
+            print(y_values)
+            plt.scatter(x_values, y_values)
             plt.show()
 
 
@@ -159,13 +163,13 @@ if __name__ == "__main__":
     user_running_data = Running_Data()
     # Greets the user and lists the things that can be done
     print("Hello! My name is Laney! I can help you analyze different running data! Here are some of the things I can do:")
-    print("1. Plot your recent races and show you your trajectory.")
-    print("2. Search former races and add comments.")
-    print("What would you like to do today? Please enter 'exit' to exit.")
 
     # Gets the action choice from the user
     action = None
     while action != "exit":
+        print("1. Plot your recent races and show you your trajectory.")
+        print("2. Search former races and add comments.")
+        print("What would you like to do today? Please enter 'exit' to exit.")
         action = input("Please enter the number of the action you would like me to perform: ")
 
         # Action 1 - Race Plot
