@@ -1,17 +1,18 @@
 
 from matplotlib import pyplot as plt
 import numpy as np
+from datetime import datetime
 
 
 class Race: # A class for each race 
 
     def __init__(self, date, distance, unit, time, place, name):
         """Initializes the following:
-            self.date (str): The date of the race.
-            self.distance (str): The distance of the race.
+            self.date (datetime)): The date of the race.
+            self.distance (float): The distance of the race.
             self.units (str): The unit of the race distance.
-            self.time (str): The finish time.
-            self.place (str): The finish place.
+            self.time (float): The finish time.
+            self.place (int): The finish place.
             self.name (str): The name of the race.
         
         """
@@ -31,10 +32,18 @@ class Running_Data:
         self.dates = [] # Initializes lists for the dates, distances, units, mile distances, times, places, and names
         self.distances = []
         self.units = []
-        self.mile_distances = []
+        self.meter_distances = []
         self.times = []
         self.places = []
         self.names = []
+
+    def get_user_name(self):
+        """
+        Prompts the user to give their name so it can be used in future graphs and other data.
+
+        Saves self.user_name (str) as an attribute.
+        """
+        self.user_name = input("What's your name? ") # Ask for the user's name
 
 
     def get_file_data(self):
@@ -55,21 +64,23 @@ class Running_Data:
             except(OSError): # If the filename is invalid, catch the exception and ask for another one
                 print(f"{self.filename} is an invalid filename.")
 
-        print("Successfully accessed the file!")
+        print("Successfully accessed the file!\n")
 
         # Creates a new race node
         for line in data:
-            data_points = line.split(",")
-            stripped_data_points = [item.strip() for item in data_points]
+            data_points = line.split(",") # Splits the line by the comma
+            stripped_data_points = [item.strip() for item in data_points] # Strips each data point in the line
             date, joined_distance, chip_time, place, name = stripped_data_points
-            distance, unit = joined_distance.split()
-            distance = float(distance)
+            distance, unit = joined_distance.split() # Separate the distance from the units
+            distance = float(distance) # Convert the distance to a float
+            place = int(place)
             minutes, seconds = chip_time.split(":")
-            time = (float(minutes) * 60) + float(seconds)
-            if unit == "meters":
-                mile_distance = distance / 1609.34
+            time = (float(minutes) * 60) + float(seconds) # Convert the race time to seconds
+            if unit == "miles":
+                meter_distance = distance * 1609.34
             else:
-                mile_distance = distance
+                meter_distance = distance
+            date = datetime.strptime(date, "%m/%d/%Y")
             new_race = Race(date, distance, unit, time, place, name)
             self.race_data.append(new_race)
 
@@ -77,12 +88,12 @@ class Running_Data:
             self.dates.append(date)
             self.distances.append(distance)
             self.units.append(unit)
-            self.mile_distances.append(mile_distance)
+            self.meter_distances.append(meter_distance)
             self.times.append(time)
             self.places.append(place)
             self.names.append(name)
 
-        self.get_prs()
+        self.get_prs() # Get the PRs
 
 
     def get_prs(self):
@@ -90,71 +101,113 @@ class Running_Data:
             the 1600m, the mile, the 3000m, the 3200m, the 3 mile, the 5000m, and the 10000m, add them to a dictionary, and
             save an an attribute (self.prs).
         """
-        prs = {"400m": np.inf, "800m": np.inf, "1500m": np.inf, "1600m": np.inf, "mile": np.inf, "3k": np.inf,
-                    "3200m": np.inf, "3mile": np.inf, "5k": np.inf, "10k": np.inf} # Initialize all of the PRs as np.inf
+        prs = {400: np.inf, 800: np.inf, 1500: np.inf, 1600: np.inf, 1609.34: np.inf, 3000: np.inf,
+                    3200: np.inf, 4828.02: np.inf, 5000: np.inf, 10000: np.inf} # Initialize all of the PRs as np.inf
 
         for race in self.race_data: # Go through the list of distances, find the right races, and compare to the current PR
             if race.distance == 400 and race.unit == "meters": # Check for 400m
-                if race.time < prs["400m"]:
-                    prs["400m"] = race.time
+                if race.time < prs[400]:
+                    prs[400] = race.time
 
             elif race.distance == 800 and race.unit == "meters": # Check for 800m
-                if race.time < prs["800m"]:
-                    prs["800m"] = race.time
+                if race.time < prs[800]:
+                    prs[800] = race.time
 
             elif race.distance == 1500 and race.unit == "meters": # Check for 1500m
-                if race.time < prs["1500m"]:
-                    prs["1500m"] = race.time
+                if race.time < prs[1500]:
+                    prs[1500] = race.time
 
             elif race.distance == 1600 and race.unit == "meters": # Check for 1600m
-                if race.time < prs["1600m"]:
-                    prs["1600m"] = race.time
+                if race.time < prs[1600]:
+                    prs[1600] = race.time
 
             elif race.distance == 1 and race.unit == "miles": # Check for 1 mile
-                if race.time < prs["mile"]:
-                    prs["mile"] = race.time
+                if race.time < prs[1609.34]:
+                    prs[1609.34] = race.time
 
             elif race.distance == 3000 and race.unit == "meters": # Check for 3k
-                if race.time < prs["3k"]:
-                    prs["3k"] = race.time
+                if race.time < prs[3000]:
+                    prs[3000] = race.time
 
             elif race.distance == 3200 and race.unit == "meters": # Check for 3200
-                if race.time < prs["3200m"]:
-                    prs["3200m"] = race.time
+                if race.time < prs[3200]:
+                    prs[3200] = race.time
 
             elif race.distance == 3 and race.unit == "miles": # Check for 3 mile
-                if race.time < prs["3mile"]:
-                    prs["3mile"] = race.time
+                if race.time < prs[4828.02]:
+                    prs[4828.02] = race.time
 
             elif race.distance == 5000 and race.unit == "meters": # Check for 5k
-                if race.time < prs["5k"]:
-                    prs["5k"] = race.time
+                if race.time < prs[5000]:
+                    prs[5000] = race.time
 
             elif race.distance == 10000 and race.unit == "meters": # Check for 10k
-                if race.time < prs["10k"]:
-                    prs["10k"] = race.time
+                if race.time < prs[10000]:
+                    prs[10000] = race.time
 
-        self.prs = prs
+        self.prs = prs # Save the PRs as an attribute
 
 
     def race_plot(self):
         """
         Plots the race data from recent races.
         """
-        if self.filename is None:
-            self.get_file_data()
-        print("I can plot several different kinds of graphs.")
-        print("1. A graph of all of my PRs plotted against the distances.")
-        print("2. A graph of all of my races plotted against the distances.")
-        print("3. A graph of all times from a certain distance of race plotted against the date.")
-        action = input("Which one would you like to do? Please enter the number: ")
 
-        if action == "1" or action == "1.": # Option 1 - PRs plotted against the distances
-            x_values = list(self.prs.keys())
-            y_values = list(self.prs.values())
-            print(y_values)
-            plt.scatter(x_values, y_values)
-            plt.show()
+        while True:
+            print("I can plot several different kinds of graphs:")
+            print("1. A graph of all of your PRs plotted against the distances.")
+            print("2. A graph of all of your race times plotted against the distances.")
+            print("3. A graph of all times from a certain distance of race plotted against the date.")
+            action = input("Which one would you like to do? Please enter the number: ")
+
+            if action == "1" or action == "1.": # Option 1 - PRs plotted against the distances
+                x_values = list(self.prs.keys())
+                y_values = list(self.prs.values())
+                plt.scatter(x_values, y_values)
+                plt.xlabel("Distance (Meters)")
+                plt.ylabel("Time (Seconds)")
+                plt.title(f"{self.user_name}'s PRs")
+                plt.tight_layout()
+                plt.savefig(f"{self.user_name.lower()}_pr_graph.png")
+                plt.show()
+                return
+
+            elif action == "2" or action == "2.": # Option 2 - All races plotted against the distances
+                plt.scatter(self.meter_distances, self.times)
+                plt.xlabel("Distance (Meters)")
+                plt.ylabel("Time (Seconds)")
+                plt.title(f"{self.user_name}'s Races")
+                plt.tight_layout()
+                plt.savefig(f"{self.user_name.lower()}_race_graph.png")
+                plt.show()
+                return
+
+            elif action == "3" or action == "3.": # Option 3 - Graph of date plotted against the time of all races of a certain distance
+                print("\n")
+                graph_distance = float(input("Which distance would you like to graph? Please enter the distance in meters. "))
+                graph_times = []
+                graph_dates = []
+                for i in range(len(self.distances)):
+                    if self.distances[i] == graph_distance:
+                        graph_times.append(self.times[i])
+                        graph_dates.append(self.dates[i])
+                if graph_times == []:
+                    print("Sorry, there are no races with that distance.")
+                    return
+                plt.scatter(graph_dates, graph_times)
+                plt.xlabel("Date")
+                plt.ylabel("Time (Seconds)")
+                plt.title(f"{self.user_name}'s {graph_distance} Meter Races Over Time")
+                plt.tight_layout()
+                plt.savefig(f"{self.user_name.lower()}s_{str(graph_distance)}_races.png")
+                plt.show()
+                return
+
+            elif action == "exit": # If the action is exit, return to the main menu
+                return
+
+            else:
+                print("I don't recognize that action. Let's try again.\n")
 
 
 
@@ -162,11 +215,16 @@ if __name__ == "__main__":
     # Initializes the running data class
     user_running_data = Running_Data()
     # Greets the user and lists the things that can be done
-    print("Hello! My name is Laney! I can help you analyze different running data! Here are some of the things I can do:")
+    print("Hello! My name is Laney! I can help you analyze different running data!")
+    user_running_data.get_user_name()
+    print(f"Hello {user_running_data.user_name}!")
+    print("\n")
+    user_running_data.get_file_data()
 
     # Gets the action choice from the user
     action = None
     while action != "exit":
+        print("Here are all of the things I can do:")
         print("1. Plot your recent races and show you your trajectory.")
         print("2. Search former races and add comments.")
         print("What would you like to do today? Please enter 'exit' to exit.")
@@ -174,7 +232,18 @@ if __name__ == "__main__":
 
         # Action 1 - Race Plot
         if action == "1" or action == "1.":
+            print("\n")
             user_running_data.race_plot()
 
-        if action == "exit":
+        # Exit
+        elif action == "exit":
             break
+
+        # Otherwise, try again
+        else:
+            print("I don't recognize that action. Let's try again.")
+
+        print("\n")
+
+    # When the program is done, say goodbye
+    print("\nThanks for coming! See you later!")
