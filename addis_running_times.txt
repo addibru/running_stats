@@ -1,8 +1,100 @@
 10/30/2026, 5000 meters, 17:45, 1, SWAC Championships 2026
-10/2/2026, 3.03 miles, 18:19, 3, ISU Invite 2026
+10/02/2026, 3.03 miles, 18:19, 3, ISU Invite 2026
 09/10/2026, 3.04 miles, 18:03, 1, Beehive invite 2026
 05/13/2021, 800 meters, 2:15, 1, Region 800 2021
 05/21/2022, 1600 meters, 4:50, 2, State 1600 2022
-04/9/2022, 3200 meters, 10:27, 16, Arcadia 3200 2022
-05/9/2026, 1500 meters, 4:38, 33, Franson Last Chance 1500 2026
+04/09/2022, 3200 meters, 10:27, 16, Arcadia 3200 2022
+05/09/2026, 1500 meters, 4:38, 33, Franson Last Chance 1500 2026
 04/14/2023, 5000 meters, 16:54, 15, Azusa 5k 2026
+10/09/2018, 5000 meters, 19:33, 5, Region 2018
+10/17/2018, 3 miles, 19:26, 31, State 2018
+11/03/2018, 3.2 miles, 20:25, Unknown, AF 2018
+11/10/2018, 5000 meters, 20:12, 4, Turkey Trot 2018
+12/01/2018, 5000 meters, 19:52, 8, Footlocker 2018
+01/11/2019, 1600 meters, 5:36, 1, Oval 1600 2019
+01/26/2019, 800 meters, 2:31, 1, Oval 800 2019
+02/02/2019, 800 meters, 2:35, Unknown, Weber 800 2019
+02/02/2019, 1600 meters, 5:45, 9, Weber 1600 2019
+03/19/2019, 1600 meters, 5:27, 5, Davis 1600 2019
+03/19/2019, 800 meters, 2:29, 2, Davis Medley 2019
+03/30/2019, 3200 meters, 11:42, 2, Copper Hills 2019
+04/26/2019, 1600 meters, 5:16, 4, Woodscross 2019
+05/08/2019, 3200 meters, 11:21, 1, Region 3200 2019
+05/09/2019, 1600 meters, 5:17, 1, Region 1600 2019
+05/16/2019, 3200 meters, 11:32, 7, State 3200 2019
+05/16/2019, 800 meters, 2:23, 4, State Medley 2019
+05/18/2019, 1600 meters, 5:10, 8, State 1600 2019
+08/24/2019, 2.15 miles, 12:57, 4, Grass Relays 2019
+09/21/2019, 3.12 miles, 18:44, 23, Bob Firman 2019
+10/07/2019, 3 miles, 18:25, 1, Region 2019
+10/23/2019, 3 miles, 18:44, 9, State 2019
+11/23/2019, 5000 meters, 18:33, 3, NXR 2019
+09/05/2020, 3 miles, 17:59, 3, Timpanogos 2020
+10/02/2020, 3 miles, 18:23, 1, Region 2020
+10/09/2020, 3 miles, 18:22, 1, Divisionals 2020
+10/22/2020, 5000 meters, 20:32, 4, State 2020
+03/16/2021, 1600 meters, 5:12, 1, Davis 1600 2021
+03/16/2021, 3200 meters, 11:18, Unknown, Davis 3200 2021
+04/24/2021, 1600 meters, 5:06, 1, Orem 1600 2021
+05/18/2021, 3200 meters, 10:42, 1, State 3200 2021
+05/19/2021, 1600 meters, 5:00, 1, State 1600 2021
+05/19/2021, 800 meters, 2:19, 4, State 800 2021
+05/19/2021, 400 meters, 1:01, 4, State 4x400 2021
+09/04/2021, 5000 meters, 17:56, 1, Timpanogos 2021
+10/06/2021, 3 miles, 18:05, 1, Region 2021
+10/27/2021, 5000 meters, 17:28, 1, State 2021
+11/20/2021, 3.19 miles, 17:32, 7, NXR 2021
+12/04/2021, 5000 meters, 18:08, 13, Footlocker 2021
+03/11/2022, 1600 meters, 5:02, 1, Snow Canyon 1600 2022
+03/12/2022, 3200 meters, 10:43, 2, Snow Canyon 3200 2022
+03/30/2022, 1600 meters, 4:59, 1, Timpanogos 1600 2022
+04/15/2022, 400 meters, 0:59, 1, Farmington 4x400 2022
+04/30/2022, 1600 meters, 4:56, 2, Orem 1600 2022
+05/07/2022, 1600 meters, 4:51, 2, BYU 1600 2022
+05/11/2022, 1600 meters, 5:07, 1, Region 1600 2022
+05/19/2022, 3200 meters, 10:39, 1, State 3200 2022
+05/21/2022, 800 meters, 2:16, 7, State 800 2022
+05/21/2022, 400 meters, 0:59, 2, State 4x400 2022
+09/09/2022, 5000 meters, 18:13, 8, REP Invite 2022
+09/24/2022, 6000 meters, 21:27, 61, Cowboy Jamboree 2022
+10/14/2022, 6000 meters, 21:18, 161, Nuttycombe 2022
+10/28/2022, 5000 meters, 17:45, 2, Utah State 2022
+11/11/2022, 6000 meters, 21:15, 54, NCAA Mountain Regionals 2022
+01/28/2023, 3000 meters, 9:47, 11, Arkansas 3k 2023
+02/10/2023, 3000 meters, 9:42, 94, Boston 3k 2023
+02/24/2023, 5000 meters, 17:09, 16, Washington 5k 2023
+03/31/2023, 5000 meters, 17:00, Unknown, Stanford 5k 2023
+05/06/2023, 5000 meters, 17:11, Unknown, Oxy 5k 2023
+05/13/2023, 10000 meters, 38:21, 4, BYU 10k 2023
+01/26/2024, 3000 meters, 10:29, 2, Idaho State 3k 2024
+03/22/2024, 5000 meters, 18:16, 4, Utah Tech 5k 2024
+03/23/2024, 1500 meters, 4:54, 26, Utah Tech 1500 2024
+04/13/2024, 5000 meters, 17:30, 18, Azusa 5k 2024
+04/13/2024, 1500 meters, 4:50, Unknown, Azusa 1500 2024
+05/10/2024, 5000 meters, 17:37, Unknown, Franson Last Chance 5k 2024
+05/11/2024, 1500 meters, 4:44, 27, Franson Last Chance 1500 2024
+07/24/2024, 5000 meters, 18:04, 3, Deseret News 5k 2024
+08/30/2024, 3.05 miles, 17:28, 15, UVU Invite 2024
+09/13/2024, 2.8 miles, 16:00, 17, BYU Autumn Classic 2024
+10/24/2024, 3.25 miles, 19:03, 4, Utah Open 2024
+11/28/2024, 4.06 miles, 24:23, Unknown, Turkey Trot 2024
+02/1/2025, 1 miles, 5:14, 15, USU Mile 2025
+02/15/2025, 3000 meters, 10:13, 10, ISU 3k 2025
+03/21/2025, 5000 meters, 19:23, Unknown, Utah Tech 5k 2025
+03/22/2025, 1500 meters, 4:43, Unknown, Utah Tech 1500 2025
+03/22/2025, 400 meters, 1:03, Unknown, Utah Tech 4x400 2025
+03/28/2025, 1 miles, 5:11, Unknown, UVU Mile 2025
+03/28/2025, 800 meters, 2:26, 1, UVU 800 2025
+04/17/2025, 5000 meters, 17:33, Unknown, Bryan Clay 5k 2025
+04/18/2025, 1500 meters, 4:46, Unknown, Bryan Clay 1500 2025
+07/24/2025, 5000 meters, 19:18, 4, Deseret News 5k 2025
+10/25/2025, 3.17 miles, 21:08, 15, SWAC Championships 2025
+01/31/2026, 1 miles, 5:15, Unknown, USU Mile 2026
+02/14/2026, 3000 meters, 10:23, 1, ISU 3k 2026
+03/21/2026, 5000 meters, 18:02, Unknown, Utah Tech 5k 2026
+04/03/2026, 5000 meters, 17:45, 4, Mike Fanelli 5k 2026
+04/04/2026, 1 miles, 5:02, 1, Mike Fanelli Mile 2026
+05/08/2026, 5000 meters, 17:09, 16, Franson Last Chance 5k 2026
+05/09/2026, 1500 meters, 4:38, 33, Franson Last Chance 1500 2026
+07/24/2026, 5000 meters, 17:33, 3, Deseret News 5k 2026
+09/04/2026, 3.01 miles, 16:55, 17, UVU Invite 2026

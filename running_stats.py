@@ -14,6 +14,7 @@ class Race: # A class for each race
             self.time (float): The finish time.
             self.place (int): The finish place.
             self.name (str): The name of the race.
+            self.comments (dict: str->str): A dictionary of a date mapped to the comments submitted on that day
         
         """
         self.date = date
@@ -22,6 +23,7 @@ class Race: # A class for each race
         self.time = time
         self.place = place
         self.name = name
+        self.comments = {}
 
 class Running_Data:
 
@@ -73,14 +75,17 @@ class Running_Data:
             date, joined_distance, chip_time, place, name = stripped_data_points
             distance, unit = joined_distance.split() # Separate the distance from the units
             distance = float(distance) # Convert the distance to a float
-            place = int(place)
+            if place == "Unknown": # If the place is unknown, set to None. Otherwise, convert to an integer
+                place = None
+            else:
+                place = int(place)
             minutes, seconds = chip_time.split(":")
             time = (float(minutes) * 60) + float(seconds) # Convert the race time to seconds
             if unit == "miles":
                 meter_distance = distance * 1609.34
             else:
                 meter_distance = distance
-            date = datetime.strptime(date, "%m/%d/%Y")
+            date = datetime.strptime(date, "%m/%d/%Y") # Convert the date to a datetime object
             new_race = Race(date, distance, unit, time, place, name)
             self.race_data.append(new_race)
 
@@ -98,11 +103,11 @@ class Running_Data:
 
     def get_prs(self):
         """ Using the race data just pulled from the datafile, find the fastest times from the 400m, the 800m, the 1500m,
-            the 1600m, the mile, the 3000m, the 3200m, the 3 mile, the 5000m, and the 10000m, add them to a dictionary, and
+            the 1600m, the mile, the 3000m, the 3200m, the 3 mile, the 5000m, the 6000m and the 10000m, add them to a dictionary, and
             save an an attribute (self.prs).
         """
         prs = {400: np.inf, 800: np.inf, 1500: np.inf, 1600: np.inf, 1609.34: np.inf, 3000: np.inf,
-                    3200: np.inf, 4828.02: np.inf, 5000: np.inf, 10000: np.inf} # Initialize all of the PRs as np.inf
+                    3200: np.inf, 4828.02: np.inf, 5000: np.inf, 6000: np.inf, 10000: np.inf} # Initialize all of the PRs as np.inf
 
         for race in self.race_data: # Go through the list of distances, find the right races, and compare to the current PR
             if race.distance == 400 and race.unit == "meters": # Check for 400m
@@ -140,6 +145,10 @@ class Running_Data:
             elif race.distance == 5000 and race.unit == "meters": # Check for 5k
                 if race.time < prs[5000]:
                     prs[5000] = race.time
+
+            elif race.distance == 6000 and race.unit == "meters": # Check for 6k
+                if race.time < prs[6000]:
+                    prs[6000] = race.time
 
             elif race.distance == 10000 and race.unit == "meters": # Check for 10k
                 if race.time < prs[10000]:
@@ -225,9 +234,10 @@ if __name__ == "__main__":
     action = None
     while action != "exit":
         print("Here are all of the things I can do:")
-        print("1. Plot your recent races and show you your trajectory.")
-        print("2. Search former races and add comments.")
-        print("What would you like to do today? Please enter 'exit' to exit.")
+        print("1. Plot your races and show you your trajectory.")
+        print("2. Search your former races so you can add comments.")
+        print("3. Calculate your PRs.")
+        print("What would you like to do today? Enter 'exit' to exit.")
         action = input("Please enter the number of the action you would like me to perform: ")
 
         # Action 1 - Race Plot
